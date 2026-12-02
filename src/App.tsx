@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { barbers, gallery, money, products, services, shop, waLink } from './config'
 import type { Product } from './config'
@@ -166,9 +166,9 @@ export default function App() {
         <div className="footer-top">
           <div className="brand big">{shop.name}<i /></div>
           <div className="footer-cols">
-            <div><h4>Endereço</h4><p>{shop.address}<br />{shop.district}</p><a href={shop.mapsUrl} target="_blank" rel="noopener">Abrir no mapa ↗</a></div>
+            <div><h4>Endereço</h4><p>{shop.address}<br />{shop.district}</p><a href={shop.mapsUrl} target="_blank" rel="noopener">Abrir no mapa</a></div>
             <div><h4>Horário</h4><p>Ter — Sáb · {shop.openHour}h às {shop.closeHour}h<br />Domingo e segunda fechado</p></div>
-            <div><h4>Contato</h4><p><a href={waLink('Olá! Vim pelo site.')} target="_blank" rel="noopener">WhatsApp ↗</a><br /><a href={`https://instagram.com/${shop.instagram}`} target="_blank" rel="noopener">@{shop.instagram} ↗</a></p></div>
+            <div><h4>Contato</h4><p><a href={waLink('Olá! Vim pelo site.')} target="_blank" rel="noopener">WhatsApp</a><br /><a href={`https://instagram.com/${shop.instagram}`} target="_blank" rel="noopener">@{shop.instagram}</a></p></div>
           </div>
         </div>
         <div className="footer-bottom"><span>© {new Date().getFullYear()} {shop.name} {shop.tagline}</span><span>Site por <b>ReVit Studio</b></span></div>
@@ -232,7 +232,7 @@ function Shop({ onAdd }: { onAdd: (p: Product) => void }) {
           <article key={p.id} className="product" data-reveal style={{ transitionDelay: `${i * 60}ms` }}>
             <div className="product-art" style={{ '--tint': p.tint } as CSSProperties}>
               {p.tag && <span className="product-tag">{p.tag}</span>}
-              <ProductArt product={p} />
+              {p.photo ? <img className="product-photo" src={p.photo} alt={p.name} loading="lazy" /> : <ProductArt product={p} />}
             </div>
             <div className="product-body">
               <div className="product-line"><h3>{p.name}</h3><span className="price">{money(p.price)}</span></div>
@@ -250,25 +250,20 @@ function Shop({ onAdd }: { onAdd: (p: Product) => void }) {
   )
 }
 
-/* ── GALERIA: faixa que arrasta ── */
+/* ── GALERIA: fotos andando em fila ── */
 function Gallery() {
-  const track = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const el = track.current!
-    let down = false, sx = 0, sl = 0
-    const d = (e: PointerEvent) => { if (e.pointerType !== 'mouse') return; down = true; sx = e.pageX; sl = el.scrollLeft; el.classList.add('drag') }
-    const u = () => { down = false; el.classList.remove('drag') }
-    const m = (e: PointerEvent) => { if (down) el.scrollLeft = sl - (e.pageX - sx) }
-    el.addEventListener('pointerdown', d); addEventListener('pointerup', u); addEventListener('pointermove', m)
-    return () => { el.removeEventListener('pointerdown', d); removeEventListener('pointerup', u); removeEventListener('pointermove', m) }
-  }, [])
+  const row = (copy: number) => gallery.map(([src, alt], i) => (
+    <figure key={`${copy}-${src}`} className={`shot s${i % 3}`} aria-hidden={copy > 0}>
+      <img src={src} alt={copy ? '' : alt} loading="lazy" draggable={false} />
+    </figure>
+  ))
   return (
     <section className="gallery" id="galeria">
       <div className="head pad-x" data-reveal>
         <h2 className="title light">Por dentro<br />da <mark>casa</mark></h2>
       </div>
-      <div className="strip" ref={track}>
-        {gallery.map(([src, alt], i) => <figure key={src} className={`shot s${i % 3}`}><img src={src} alt={alt} loading="lazy" draggable={false} /></figure>)}
+      <div className="strip">
+        <div className="strip-track">{row(0)}{row(1)}</div>
       </div>
     </section>
   )
@@ -438,7 +433,7 @@ function CartDrawer({ open, onClose, cart, setQty, onBook }: { open: boolean; on
           <ul className="lines">
             {items.map(({ p, qty }) => (
               <li key={p.id}>
-                <div className="thumb" style={{ '--tint': p.tint } as CSSProperties}><ProductArt product={p} /></div>
+                <div className="thumb" style={{ '--tint': p.tint } as CSSProperties}>{p.photo ? <img src={p.photo} alt="" /> : <ProductArt product={p} />}</div>
                 <div><strong>{p.name}</strong><small>{money(p.price)} · {p.size}</small>
                   <div className="qty"><button onClick={() => setQty(p.id, qty - 1)} aria-label="Menos">−</button><span>{qty}</span><button onClick={() => setQty(p.id, qty + 1)} aria-label="Mais">+</button></div>
                 </div>

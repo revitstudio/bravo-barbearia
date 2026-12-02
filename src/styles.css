@@ -134,6 +134,9 @@ mark{background:none;color:var(--gold);font-style:italic}
 .product-art{position:relative;aspect-ratio:4/5;display:grid;place-items:center;background:radial-gradient(90% 70% at 50% 85%,color-mix(in srgb,var(--tint) 18%,transparent),transparent 70%),linear-gradient(180deg,#ece4d7,#e2d8c8);overflow:hidden}
 .product-art svg{width:70%;height:auto;position:relative;z-index:1;transition:transform 1.2s var(--ease)}
 .product:hover .product-art svg{transform:translateY(-8px) scale(1.04)}
+.product-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.product:hover .product-photo{transform:scale(1.05)}
+.thumb img{width:100%;height:100%;object-fit:cover}
 .product-tag{position:absolute;z-index:2;top:16px;left:16px;font:500 9.5px var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--gold-d)}
 .product-body{padding:22px 0 0;display:flex;flex-direction:column;gap:8px;flex:1}
 .product-line{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
@@ -164,14 +167,15 @@ mark{background:none;color:var(--gold);font-style:italic}
 /* ── galeria ── */
 .gallery{background:var(--ink);padding:clamp(100px,12vw,170px) 0}
 .title.light{color:var(--paper)}
-.strip{display:flex;gap:22px;overflow-x:auto;padding:0 var(--px) 10px;scrollbar-width:none;cursor:grab;scroll-snap-type:x proximity}
-.strip::-webkit-scrollbar{display:none}
-.strip.drag{cursor:grabbing;scroll-snap-type:none}
-.shot{flex:none;height:min(64vh,580px);overflow:hidden;scroll-snap-align:start}
+.strip{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.strip-track{display:flex;align-items:flex-start;gap:22px;width:max-content;padding-right:22px;animation:fila 70s linear infinite}
+.strip:hover .strip-track{animation-play-state:paused}
+@keyframes fila{to{transform:translateX(-50%)}}
+.shot{flex:none;height:min(60vh,540px);overflow:hidden}
 .shot img{height:100%;width:auto;object-fit:cover;filter:saturate(.8);transition:transform 1.6s var(--ease),filter 1s;user-select:none}
 .shot:hover img{transform:scale(1.04);filter:none}
-.shot.s1{margin-top:70px}
-.shot.s2{margin-top:30px}
+.shot.s1{margin-top:60px}
+.shot.s2{margin-top:28px}
 
 /* ── agenda ── */
 .booking{background:var(--paper);color:var(--ink);display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(40px,7vw,120px);align-items:start}

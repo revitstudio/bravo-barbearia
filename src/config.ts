@@ -18,6 +18,8 @@ export type Product = {
   art: 'tin' | 'dropper' | 'tube' | 'bottle' | 'comb' | 'box'
   tint: string
   tag?: string
+  /** Foto real do produto (ex.: '/images/produtos/pomada.jpg'). Sem foto, o site mostra a ilustração. */
+  photo?: string
 }
 
 export const shop = {
