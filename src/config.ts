@@ -54,17 +54,17 @@ export const barbers: Barber[] = [
 ]
 
 export const products: Product[] = [
-  { id: 'pomada', name: 'Pomada Matte', category: 'Cabelo', price: 59, size: '85 g', description: 'Fixação média, efeito seco. Não pesa nem brilha.', art: 'tin', tint: '#c8321e', tag: 'Mais vendida' },
-  { id: 'oleo', name: 'Óleo de Barba', category: 'Barba', price: 49, size: '30 ml', description: 'Cedro e laranja. Amacia os fios e tira a coceira.', art: 'dropper', tint: '#d9a441' },
+  { id: 'pomada', name: 'Pomada Matte', category: 'Cabelo', price: 59, size: '85 g', description: 'Fixação média, efeito seco. Não pesa nem brilha.', art: 'tin', tint: '#1a1816', tag: 'Mais vendida' },
+  { id: 'oleo', name: 'Óleo de Barba', category: 'Barba', price: 49, size: '30 ml', description: 'Cedro e laranja. Amacia os fios e tira a coceira.', art: 'dropper', tint: '#c9a46a' },
   { id: 'balm', name: 'Balm Modelador', category: 'Barba', price: 45, size: '60 g', description: 'Doma os fios rebeldes e deixa a barba alinhada o dia todo.', art: 'tin', tint: '#2f4a3a' },
   { id: 'shampoo', name: 'Shampoo 2 em 1', category: 'Cabelo', price: 42, size: '250 ml', description: 'Cabelo e barba. Limpa sem ressecar.', art: 'bottle', tint: '#1d2d44' },
   { id: 'gel', name: 'Gel de Barbear', category: 'Barba', price: 38, size: '150 ml', description: 'Transparente, para ver o desenho na hora da navalha.', art: 'tube', tint: '#efe6d6' },
   { id: 'pente', name: 'Pente de Madeira', category: 'Cabelo', price: 29, size: 'Sândalo', description: 'Antiestático, feito à mão. Dura a vida inteira.', art: 'comb', tint: '#a8743f' },
-  { id: 'kit', name: 'Kit Ritual BRAVO', category: 'Kits', price: 139, size: '4 itens', description: 'Pomada, óleo, balm e pente numa caixa para presente.', art: 'box', tint: '#c8321e', tag: 'Presente' },
+  { id: 'kit', name: 'Kit Ritual BRAVO', category: 'Kits', price: 139, size: '4 itens', description: 'Pomada, óleo, balm e pente numa caixa para presente.', art: 'box', tint: '#b8925a', tag: 'Presente' },
 ]
 
 export const gallery: [string, string][] = [
-  ['/images/gallery-interior.jpg', 'Interior da barbearia com cadeiras clássicas'],
+  ['/images/gallery-interior.jpg', 'Interior da barbearia'],
   ['/images/gallery-shave.jpg', 'Acabamento de barba com navalha'],
   ['/images/hero-barber.jpg', 'Barbeiro trabalhando'],
   ['/images/gallery-tools.jpg', 'Ferramentas de barbeiro'],

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { CSSProperties, PointerEvent as RPointerEvent } from 'react'
+import type { CSSProperties } from 'react'
 import { barbers, gallery, money, products, services, shop, waLink } from './config'
 import type { Product } from './config'
 import ProductArt from './ProductArt'
@@ -37,7 +37,7 @@ function useLivePage() {
       document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((m) => { if (m !== el) m.style.transform = '' })
       if (!el) return
       const r = el.getBoundingClientRect()
-      el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.18}px, ${(e.clientY - r.top - r.height / 2) * 0.28}px)`
+      el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.08}px, ${(e.clientY - r.top - r.height / 2) * 0.14}px)`
     }
     if (fine) addEventListener('pointermove', move)
     return () => { io.disconnect(); mo.disconnect(); removeEventListener('pointermove', move) }
@@ -104,7 +104,7 @@ export default function App() {
       <main id="top">
         {/* HERO */}
         <section className="hero">
-          <img className="hero-img" src="/images/hero-barber.jpg" alt="Barbearia BRAVO por dentro, com cadeiras e espelhos" />
+          <img className="hero-img" src="/images/hero-barber.jpg" alt="Barbearia BRAVO por dentro, com espelhos e luz baixa" />
           <div className="hero-shade" />
           <div className="hero-inner">
             <p className={`status ${status.open ? 'is-open' : ''}`}><span className="dot" />{status.text}</p>
@@ -113,15 +113,14 @@ export default function App() {
               <span className="line"><span>não sai de <mark>moda.</mark></span></span>
             </h1>
             <div className="hero-foot">
-              <p>Cadeira reservada, café passado e um barbeiro que escuta antes de cortar. Agende em 30 segundos, sem ligar pra ninguém.</p>
+              <p>Corte preciso, barba na navalha e atendimento sem pressa, sempre com hora marcada. Reserve seu horário em 30 segundos, direto pelo site.</p>
               <div className="hero-ctas">
                 <button className="btn btn-red" data-magnetic onClick={() => book()}><Scissors />Agendar horário</button>
                 <a className="btn btn-ghost" data-magnetic href="#loja"><Bag />Ver a loja</a>
               </div>
             </div>
           </div>
-          <div className="stamp" aria-hidden="true"><span>Desde</span><b>{shop.since}</b><span>{shop.city}</span></div>
-          <div className="pole" aria-hidden="true"><div /></div>
+          <div className="stamp" aria-hidden="true"><span>Est.</span><b>{shop.since}</b><span>{shop.city}</span></div>
         </section>
 
         <Marquee />
@@ -158,8 +157,8 @@ export default function App() {
         <Booking preset={preset} cart={cart} />
 
         <section className="cta-band" data-reveal>
-          <p>Sem fila. Sem ligação.<br />Só chegar e sentar.</p>
-          <button className="btn btn-ink" data-magnetic onClick={() => book()}><Scissors />Reservar minha cadeira</button>
+          <p>Sem fila. Sem ligação.<br /><mark>Só chegar.</mark></p>
+          <button className="btn btn-ink" data-magnetic onClick={() => book()}><Scissors />Reservar meu horário</button>
         </section>
       </main>
 
@@ -183,40 +182,32 @@ export default function App() {
 }
 
 function Marquee() {
-  const words = ['Corte', 'Barba', 'Navalha', 'Toalha quente', 'Degradê', 'Café por conta da casa', 'Hora marcada']
+  const words = ['Corte', 'Barba', 'Navalha', 'Toalha quente', 'Degradê', 'Hora marcada', 'Produtos exclusivos']
   const row = words.map((w) => <span key={w}>{w}<Scissors /></span>)
   return <div className="marquee" aria-hidden="true"><div className="marquee-track">{row}{row}</div></div>
 }
 
 /* ── SERVIÇOS: quadro de preços com foto que segue o cursor ── */
 function Services({ onBook }: { onBook: (id: string) => void }) {
-  const [hover, setHover] = useState<string | null>(null)
-  const img = useRef<HTMLDivElement>(null)
-  const onMove = (e: RPointerEvent) => {
-    if (img.current) img.current.style.transform = `translate(${e.clientX + 24}px, ${e.clientY - 110}px) rotate(${(e.movementX || 0) * 0.4}deg)`
-  }
   return (
-    <section className="services pad" id="servicos" onPointerMove={onMove}>
+    <section className="services pad" id="servicos">
       <div className="head" data-reveal>
-        <h2 className="title">O cardápio<br />da <mark>cadeira</mark></h2>
-        <p className="head-note">Preço fechado, sem surpresa no caixa. Toque em um serviço para já cair no agendamento com ele escolhido.</p>
+        <h2 className="title">O que cabe no<br />seu <mark>horário</mark></h2>
+        <p className="head-note">Preço fechado, sem surpresa no caixa. Toque em um serviço para já ir ao agendamento com ele escolhido.</p>
       </div>
       <ul className="board">
         {services.map((s, i) => (
           <li key={s.id} data-reveal style={{ transitionDelay: `${i * 70}ms` }}>
-            <button className="board-row" onClick={() => onBook(s.id)} onPointerEnter={() => setHover(s.id)} onPointerLeave={() => setHover(null)}>
+            <button className="board-row" onClick={() => onBook(s.id)}>
               <span className="board-name">{s.name}<small>{s.description}</small></span>
               <span className="board-dots" />
               <span className="board-time">{s.duration} min</span>
               <span className="board-price">{money(s.price)}</span>
-              <span className="board-go">Agendar <Arrow /></span>
+              <span className="board-go" aria-hidden="true"><Arrow /></span>
             </button>
           </li>
         ))}
       </ul>
-      <div ref={img} className={`cursor-img ${hover ? 'show' : ''}`} aria-hidden="true">
-        {services.map((s) => <img key={s.id} src={s.image} alt="" className={hover === s.id ? 'on' : ''} />)}
-      </div>
     </section>
   )
 }
@@ -230,7 +221,7 @@ function Shop({ onAdd }: { onAdd: (p: Product) => void }) {
   return (
     <section className="shop pad" id="loja">
       <div className="head" data-reveal>
-        <h2 className="title">O que a gente<br />usa na <mark>cadeira</mark></h2>
+        <h2 className="title">O que usamos<br />em cada <mark>horário</mark></h2>
         <p className="head-note">Os mesmos produtos da bancada, pra manter o corte em casa. Retire na barbearia ou receba em casa — frete grátis acima de {money(shop.freeShippingFrom)}.</p>
       </div>
       <div className="chips" role="tablist" aria-label="Categorias">
@@ -275,7 +266,6 @@ function Gallery() {
     <section className="gallery" id="galeria">
       <div className="head pad-x" data-reveal>
         <h2 className="title light">Por dentro<br />da <mark>casa</mark></h2>
-        <p className="head-note light">Luz baixa, cadeira de couro e música boa. Arraste para o lado →</p>
       </div>
       <div className="strip" ref={track}>
         {gallery.map(([src, alt], i) => <figure key={src} className={`shot s${i % 3}`}><img src={src} alt={alt} loading="lazy" draggable={false} /></figure>)}
@@ -333,7 +323,7 @@ function Booking({ preset, cart }: { preset: { service?: string; barber?: string
   return (
     <section className="booking pad" id="agendar">
       <div className="booking-side" data-reveal>
-        <h2 className="title">Reserve sua<br /><mark>cadeira</mark></h2>
+        <h2 className="title">Reserve seu<br /><mark>horário</mark></h2>
         <p className="head-note">Quatro passos, menos de um minuto. A confirmação chega no seu WhatsApp.</p>
         {!done && (
           <ol className="progress">
