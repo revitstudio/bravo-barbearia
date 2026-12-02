@@ -9,7 +9,7 @@ Fotos ficam em `public/images/`.
 ## O que tem
 - Agendamento em 4 passos (serviço → barbeiro → dia e hora → dados), com horários ocupados bloqueados e confirmação pelo WhatsApp.
 - Loja com sacola, retirada na barbearia ou entrega, e pedido finalizado pelo WhatsApp.
-- Painel `/admin` com agenda semanal, clientes, serviços e barbeiros. Os horários marcados no site aparecem no painel (dados salvos no navegador — demonstração).
+- Painel `/admin` com agenda semanal, clientes, serviços, barbeiros e **produtos** (nome, preço, foto, estoque, pausar/excluir). O que for alterado na aba Produtos aparece na loja do site na hora. Os horários marcados no site aparecem no painel (dados salvos no navegador — demonstração).
 
 ## Rodar
 ```

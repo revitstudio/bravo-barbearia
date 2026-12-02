@@ -4,16 +4,18 @@
  * (armazenamento do navegador), então dá para demonstrar o fluxo completo:
  * cliente agenda no site → aparece no painel da barbearia.
  */
-import { barbers, services, shop } from './config'
-import { demoData, initial, STORAGE_KEY } from './Admin'
+import { useEffect, useState } from 'react'
+import { barbers, products as catalog, services, shop } from './config'
+import type { Product } from './config'
+import { demoData, initial, normalize, STORAGE_KEY } from './Admin'
 
 type Row = { id: string; name: string; [key: string]: string }
-type Data = Record<'Agenda' | 'Clientes' | 'Serviços' | 'Barbeiros', Row[]>
+type Data = Record<'Agenda' | 'Clientes' | 'Serviços' | 'Barbeiros' | 'Produtos', Row[]>
 
 export function load(): Data {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null')
-    if (saved && ['Agenda', 'Clientes', 'Serviços', 'Barbeiros'].every((k) => Array.isArray(saved[k]))) return demoData(saved)
+    const saved = normalize(JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'))
+    if (saved) return demoData(saved)
   } catch { /* armazenamento indisponível */ }
   return demoData(initial)
 }
@@ -75,4 +77,32 @@ export function saveBooking(b: { service: string; barber: string; date: Date; ti
     date: dateKey(b.date), time: b.time, duration: String(service.duration), price: String(service.price), status: 'Confirmado',
   })
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); return true } catch { return false }
+}
+
+/* ── Produtos da loja: vêm do painel /admin (o que o barbeiro cadastrar lá aparece aqui) ── */
+const ARTS: Product['art'][] = ['tin', 'dropper', 'tube', 'bottle', 'comb', 'box']
+export function loadProducts(): Product[] {
+  let rows: Row[] = []
+  try {
+    const saved = normalize(JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'))
+    rows = (saved || initial).Produtos
+  } catch { rows = initial.Produtos }
+  return rows.filter((r) => r.active !== 'Pausado').map((r, i) => {
+    const base = catalog.find((c) => c.id === r.id)
+    return {
+      id: r.id, name: r.name, category: (r.category || 'Cabelo') as Product['category'], price: Number(r.price) || 0,
+      size: r.size || '', description: r.description || '', tag: r.tag || undefined, photo: r.photo || undefined,
+      art: base?.art || ARTS[i % ARTS.length], tint: base?.tint || '#b8925a', stock: Number(r.stock ?? 1),
+    }
+  })
+}
+/** Lista de produtos que se atualiza sozinha quando o painel é alterado (inclusive em outra aba). */
+export function useProducts() {
+  const [list, setList] = useState(loadProducts)
+  useEffect(() => {
+    const sync = () => setList(loadProducts())
+    addEventListener('storage', sync); addEventListener('focus', sync)
+    return () => { removeEventListener('storage', sync); removeEventListener('focus', sync) }
+  }, [])
+  return list
 }

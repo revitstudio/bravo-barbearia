@@ -151,6 +151,7 @@ mark{background:none;color:var(--gold);font-style:italic}
 .add-b{transform:translateY(110%);background:var(--gold);color:var(--ink)}
 .add.done .add-a{transform:translateY(-110%)}
 .add.done .add-b{transform:none}
+.sold{height:42px;min-width:150px;display:grid;place-items:center;font:600 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line);opacity:.7}
 
 /* ── equipe ── */
 .team{background:var(--paper);color:var(--ink)}
@@ -351,6 +352,7 @@ mark{background:none;color:var(--gold);font-style:italic}
   .product-body p{font-size:12.5px;line-height:1.5}
   .product-body small{display:none}
   .add{min-width:0;width:100%;height:40px;font-size:10px}
+  .sold{min-width:0;width:100%;height:40px;font-size:10px}
   .ticket dl{grid-template-columns:1fr}
   .cta-band .btn{width:100%}
   .footer-cols{grid-template-columns:1fr}

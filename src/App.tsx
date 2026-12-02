@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { CSSProperties } from 'react'
-import { barbers, gallery, money, products, services, shop, waLink } from './config'
+import { barbers, gallery, money, services, shop, waLink } from './config'
 import type { Product } from './config'
 import ProductArt from './ProductArt'
-import { dateKey, openDates, load, saveBooking, slotsFor } from './store'
+import { dateKey, openDates, load, loadProducts, saveBooking, slotsFor, useProducts } from './store'
 
 type CartItem = { id: string; qty: number }
 const CART_KEY = 'bravo-cart-v1'
@@ -61,7 +61,7 @@ function openStatus() {
 export default function App() {
   useLivePage()
   const [scrolled, setScrolled] = useState(false)
-  const [cart, setCart] = useState<CartItem[]>(() => { try { return (JSON.parse(localStorage.getItem(CART_KEY) || '[]') as CartItem[]).filter((i) => products.some((p) => p.id === i.id)) } catch { return [] } })
+  const [cart, setCart] = useState<CartItem[]>(() => { try { return (JSON.parse(localStorage.getItem(CART_KEY) || '[]') as CartItem[]).filter((i) => loadProducts().some((p) => p.id === i.id)) } catch { return [] } })
   const [cartOpen, setCartOpen] = useState(false)
   const [bump, setBump] = useState(0)
   const [toast, setToast] = useState('')
@@ -214,6 +214,7 @@ function Services({ onBook }: { onBook: (id: string) => void }) {
 
 /* ── LOJA ── */
 function Shop({ onAdd }: { onAdd: (p: Product) => void }) {
+  const products = useProducts()
   const cats = ['Tudo', ...Array.from(new Set(products.map((p) => p.category)))]
   const [cat, setCat] = useState('Tudo')
   const [added, setAdded] = useState('')
@@ -238,9 +239,10 @@ function Shop({ onAdd }: { onAdd: (p: Product) => void }) {
               <div className="product-line"><h3>{p.name}</h3><span className="price">{money(p.price)}</span></div>
               <p>{p.description}</p>
               <div className="product-line"><small>{p.size}</small>
+                {p.stock === 0 ? <span className="sold">Esgotado</span> : (
                 <button className={`add ${added === p.id ? 'done' : ''}`} onClick={() => { onAdd(p); setAdded(p.id); setTimeout(() => setAdded(''), 1400) }}>
                   <span className="add-a">+ Sacola</span><span className="add-b">✓ Adicionado</span>
-                </button>
+                </button>)}
               </div>
             </div>
           </article>
@@ -271,6 +273,7 @@ function Gallery() {
 
 /* ── AGENDAMENTO ── */
 function Booking({ preset, cart }: { preset: { service?: string; barber?: string; n: number }; cart: CartItem[] }) {
+  const products = useProducts()
   const dates = useMemo(openDates, [])
   const [step, setStep] = useState(0)
   const [service, setService] = useState('')
@@ -413,6 +416,7 @@ function Booking({ preset, cart }: { preset: { service?: string; barber?: string
 
 /* ── SACOLA ── */
 function CartDrawer({ open, onClose, cart, setQty, onBook }: { open: boolean; onClose: () => void; cart: CartItem[]; setQty: (id: string, q: number) => void; onBook: () => void }) {
+  const products = useProducts()
   const [mode, setMode] = useState<'retirar' | 'entrega'>('retirar')
   const [name, setName] = useState('')
   const [addr, setAddr] = useState('')

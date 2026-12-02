@@ -11,7 +11,7 @@ export type Barber = { id: string; name: string; role: string; specialties: stri
 export type Product = {
   id: string
   name: string
-  category: 'Cabelo' | 'Barba' | 'Kits'
+  category: 'Cabelo' | 'Barba' | 'Kits' | 'Acessórios'
   price: number
   description: string
   size: string
@@ -20,6 +20,8 @@ export type Product = {
   tag?: string
   /** Foto real do produto (ex.: '/images/produtos/pomada.jpg'). Sem foto, o site mostra a ilustração. */
   photo?: string
+  /** Unidades em estoque (vem do painel). 0 = esgotado. */
+  stock?: number
 }
 
 export const shop = {
