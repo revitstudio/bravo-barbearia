@@ -58,11 +58,8 @@ export const barbers: Barber[] = [
 export const products: Product[] = [
   { id: 'pomada', name: 'Pomada Poderoso', category: 'Cabelo', price: 59, size: '150 g', description: 'Probelle. Efeito matte e fixação média: não pesa nem brilha.', art: 'tin', tint: '#b8925a', tag: 'Mais vendida', photo: '/images/produtos/pomada.webp' },
   { id: 'oleo', name: 'Óleo Ice Forest', category: 'Barba', price: 49, size: '30 ml', description: 'Barba de Macho. Hidrata, dá brilho e deixa a barba macia.', art: 'dropper', tint: '#7a3b1e', photo: '/images/produtos/oleo.webp' },
-  { id: 'balm', name: 'Balm Modelador', category: 'Barba', price: 45, size: '60 g', description: 'Doma os fios rebeldes e deixa a barba alinhada o dia todo.', art: 'tin', tint: '#2f4a3a' },
-  { id: 'shampoo', name: 'Shampoo 2 em 1', category: 'Cabelo', price: 42, size: '250 ml', description: 'Cabelo e barba. Limpa sem ressecar.', art: 'bottle', tint: '#1d2d44' },
   { id: 'gel', name: 'Shaving Gel Menthol', category: 'Barba', price: 38, size: '500 ml', description: 'Classic Barber. Transparente, refresca e acalma a pele na navalha.', art: 'tube', tint: '#2f8fd1', photo: '/images/produtos/gel.webp' },
   { id: 'pente', name: 'Pente de Madeira', category: 'Barba', price: 29, size: 'Madeira', description: 'Antiestático, para alinhar barba e bigode sem quebrar os fios.', art: 'comb', tint: '#a8743f', photo: '/images/produtos/pente.webp' },
-  { id: 'kit', name: 'Kit Ritual BRAVO', category: 'Kits', price: 139, size: '4 itens', description: 'Pomada, óleo, balm e pente numa caixa para presente.', art: 'box', tint: '#b8925a', tag: 'Presente' },
 ]
 
 export const gallery: [string, string][] = [

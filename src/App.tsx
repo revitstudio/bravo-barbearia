@@ -61,7 +61,7 @@ function openStatus() {
 export default function App() {
   useLivePage()
   const [scrolled, setScrolled] = useState(false)
-  const [cart, setCart] = useState<CartItem[]>(() => { try { return JSON.parse(localStorage.getItem(CART_KEY) || '[]') } catch { return [] } })
+  const [cart, setCart] = useState<CartItem[]>(() => { try { return (JSON.parse(localStorage.getItem(CART_KEY) || '[]') as CartItem[]).filter((i) => products.some((p) => p.id === i.id)) } catch { return [] } })
   const [cartOpen, setCartOpen] = useState(false)
   const [bump, setBump] = useState(0)
   const [toast, setToast] = useState('')
@@ -214,8 +214,8 @@ function Services({ onBook }: { onBook: (id: string) => void }) {
 
 /* ── LOJA ── */
 function Shop({ onAdd }: { onAdd: (p: Product) => void }) {
-  const cats = ['Tudo', 'Cabelo', 'Barba', 'Kits'] as const
-  const [cat, setCat] = useState<(typeof cats)[number]>('Tudo')
+  const cats = ['Tudo', ...Array.from(new Set(products.map((p) => p.category)))]
+  const [cat, setCat] = useState('Tudo')
   const [added, setAdded] = useState('')
   const list = products.filter((p) => cat === 'Tudo' || p.category === cat)
   return (
