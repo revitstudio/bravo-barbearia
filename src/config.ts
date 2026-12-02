@@ -1,0 +1,75 @@
+/*
+ * ─────────────────────────────────────────────────────────────
+ *  CONFIGURAÇÃO DA BARBEARIA
+ *  Para vender este site a outra barbearia, edite só este arquivo:
+ *  nome, contato, horários, serviços, equipe e produtos da loja.
+ * ─────────────────────────────────────────────────────────────
+ */
+
+export type Service = { id: string; name: string; description: string; price: number; duration: number; image: string }
+export type Barber = { id: string; name: string; role: string; specialties: string; image: string; since: string }
+export type Product = {
+  id: string
+  name: string
+  category: 'Cabelo' | 'Barba' | 'Kits'
+  price: number
+  description: string
+  size: string
+  art: 'tin' | 'dropper' | 'tube' | 'bottle' | 'comb' | 'box'
+  tint: string
+  tag?: string
+}
+
+export const shop = {
+  name: 'BRAVO',
+  tagline: 'Barbearia & Estilo',
+  city: 'Curitiba',
+  address: 'Rua Visconde do Rio Branco, 814',
+  district: 'Centro · Curitiba · PR',
+  mapsUrl: 'https://maps.google.com/?q=Rua+Visconde+do+Rio+Branco+814+Curitiba',
+  instagram: 'bravobarbearia',
+  // WhatsApp da barbearia: só dígitos, com 55 + DDD
+  whatsapp: '5541999999999',
+  since: '2019',
+  // 0 = domingo … 6 = sábado
+  openDays: [2, 3, 4, 5, 6],
+  openHour: 9,
+  closeHour: 20,
+  slotStep: 30,
+  bookingDays: 14,
+  freeShippingFrom: 150,
+}
+
+export const services: Service[] = [
+  { id: 'corte', name: 'Corte assinatura', description: 'Conversa, corte na tesoura ou máquina, lavagem e finalização.', price: 85, duration: 50, image: '/images/gallery-cut.jpg' },
+  { id: 'barba', name: 'Barba clássica', description: 'Toalha quente, navalha, desenho e hidratação.', price: 65, duration: 40, image: '/images/gallery-shave.jpg' },
+  { id: 'combo', name: 'Ritual BRAVO', description: 'Corte + barba completos, com toalha quente e massagem.', price: 135, duration: 85, image: '/images/gallery-interior.jpg' },
+  { id: 'manutencao', name: 'Manutenção', description: 'Pezinho, contornos e nuca entre um corte e outro.', price: 42, duration: 25, image: '/images/gallery-tools.jpg' },
+]
+
+export const barbers: Barber[] = [
+  { id: 'raul', name: 'Raul Nogueira', role: 'Fundador', specialties: 'Tesoura · Clássicos', image: '/images/barber-raul.jpg', since: '2019' },
+  { id: 'davi', name: 'Davi Monteiro', role: 'Barbeiro', specialties: 'Degradê · Textura', image: '/images/barber-davi.jpg', since: '2021' },
+  { id: 'caio', name: 'Caio Ferraz', role: 'Barbeiro', specialties: 'Barba · Navalha', image: '/images/barber-caio.jpg', since: '2020' },
+]
+
+export const products: Product[] = [
+  { id: 'pomada', name: 'Pomada Matte', category: 'Cabelo', price: 59, size: '85 g', description: 'Fixação média, efeito seco. Não pesa nem brilha.', art: 'tin', tint: '#c8321e', tag: 'Mais vendida' },
+  { id: 'oleo', name: 'Óleo de Barba', category: 'Barba', price: 49, size: '30 ml', description: 'Cedro e laranja. Amacia os fios e tira a coceira.', art: 'dropper', tint: '#d9a441' },
+  { id: 'balm', name: 'Balm Modelador', category: 'Barba', price: 45, size: '60 g', description: 'Doma os fios rebeldes e deixa a barba alinhada o dia todo.', art: 'tin', tint: '#2f4a3a' },
+  { id: 'shampoo', name: 'Shampoo 2 em 1', category: 'Cabelo', price: 42, size: '250 ml', description: 'Cabelo e barba. Limpa sem ressecar.', art: 'bottle', tint: '#1d2d44' },
+  { id: 'gel', name: 'Gel de Barbear', category: 'Barba', price: 38, size: '150 ml', description: 'Transparente, para ver o desenho na hora da navalha.', art: 'tube', tint: '#efe6d6' },
+  { id: 'pente', name: 'Pente de Madeira', category: 'Cabelo', price: 29, size: 'Sândalo', description: 'Antiestático, feito à mão. Dura a vida inteira.', art: 'comb', tint: '#a8743f' },
+  { id: 'kit', name: 'Kit Ritual BRAVO', category: 'Kits', price: 139, size: '4 itens', description: 'Pomada, óleo, balm e pente numa caixa para presente.', art: 'box', tint: '#c8321e', tag: 'Presente' },
+]
+
+export const gallery: [string, string][] = [
+  ['/images/gallery-interior.jpg', 'Interior da barbearia com cadeiras clássicas'],
+  ['/images/gallery-shave.jpg', 'Acabamento de barba com navalha'],
+  ['/images/hero-barber.jpg', 'Barbeiro trabalhando'],
+  ['/images/gallery-tools.jpg', 'Ferramentas de barbeiro'],
+  ['/images/gallery-cut.jpg', 'Corte masculino sendo finalizado'],
+]
+
+export const money = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+export const waLink = (text: string) => `https://wa.me/${shop.whatsapp}?text=${encodeURIComponent(text)}`

@@ -6,8 +6,9 @@ import WeeklyCalendar, { weekDates } from './WeeklyCalendar'
 type Row = { id: string; name: string; [key: string]: string }
 type Section = 'Agenda' | 'Clientes' | 'Serviços' | 'Barbeiros'
 type Data = Record<Section, Row[]>
-const key = 'bravo-admin-v1'
-const initial: Data = { Agenda: [], Clientes: [], Serviços: [
+export const STORAGE_KEY = 'bravo-admin-v1'
+const key = STORAGE_KEY
+export const initial: Data = { Agenda: [], Clientes: [], Serviços: [
   { id: 'corte', name: 'Corte assinatura', price: '85', duration: '50' },
   { id: 'barba', name: 'Barba clássica', price: '65', duration: '40' },
   { id: 'combo', name: 'Ritual BRAVO', price: '135', duration: '85' },
@@ -20,7 +21,7 @@ const initial: Data = { Agenda: [], Clientes: [], Serviços: [
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}` }
 const minutes = (s: string) => { const [h,m] = s.split(':').map(Number); return h*60+m }
 const money = (v: string | number) => Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
-function demoData(base: Data): Data {
+export function demoData(base: Data): Data {
   if (base.Clientes.length || base.Agenda.length) return base
   const names = ['Lucas Almeida','Pedro Martins','Gabriel Costa','Rafael Lima','Bruno Oliveira','Felipe Santos','André Ribeiro','Matheus Rocha']
   const clients = names.map((name,i) => ({id:'demo-client-'+i,name,phone:'Telefone não informado',notes:['Prefere corte na tesoura','Cliente de corte e barba','Prefere horário da tarde','Manutenção quinzenal'][i%4]+' · Cliente fictício',demo:'true'}))
@@ -74,7 +75,7 @@ export default function Admin() {
   const day = (view === 'week' ? weekly : data.Agenda.filter(a => a.date === date && (!barber || a.barber === barber))).filter(a => a.status !== 'Cancelado')
   const rows = data[section].filter(r => (section !== 'Agenda' || (r.date === date && (!barber || r.barber === barber))) && r.name.toLocaleLowerCase().includes(query.toLocaleLowerCase())).sort((a,b) => section === 'Agenda' ? a.time.localeCompare(b.time) : a.name.localeCompare(b.name))
   return <div className="admin-shell"><aside className="admin-sidebar"><a className="brand" href="/">BRAVO<span>.</span></a><p>Gestão da barbearia</p><nav aria-label="Administração">{(Object.keys(initial) as Section[]).map(s => <button key={s} aria-current={s === section ? 'page' : undefined} onClick={() => { setSection(s); setDraft(null); setQuery(''); setMessage('') }}>{s}</button>)}</nav><a href="/">Voltar ao site ↗</a></aside><main className="admin-main"><header><div><h1>{section}</h1><p>Seu dia, bem organizado.</p></div><button className="admin-primary" onClick={() => { setMessage(''); setDraft({ id: crypto.randomUUID(), name: '', date, time: '09:00', status: 'Confirmado', start: '09:00', end: '19:00', active: 'Ativo' }) }}>{section === 'Agenda' ? 'Novo agendamento' : section === 'Clientes' ? 'Novo cliente' : section === 'Serviços' ? 'Novo serviço' : 'Novo barbeiro'}</button></header>
-    <p className="admin-notice">Área sem autenticação · Dados locais deste navegador. A agenda não está conectada às reservas do site. Os cadastros marcados como exemplo são fictícios.</p>
+    <p className="admin-notice">Área sem autenticação · Dados locais deste navegador. Os horários marcados pelo site neste navegador aparecem aqui automaticamente. Os cadastros marcados como exemplo são fictícios.</p>
     <div className="admin-summary"><span><strong>{day.length}</strong> atendimentos {view === 'week' ? 'na semana' : 'no dia'}</span><span><strong>{money(day.reduce((sum,a) => sum+Number(a.price),0))}</strong> valor previsto</span><span><strong>{data.Barbeiros.filter(b => b.active === 'Ativo').length}</strong> barbeiros ativos</span></div>
     <p role="status" className="admin-message">{message}</p>
     {draft && <form className="admin-editor" onSubmit={save}><h2>{data[section].some(r => r.id === draft.id) ? 'Editar cadastro' : 'Adicionar cadastro'}</h2><div className="admin-fields">{section === 'Agenda' ? <>{select('Cliente','client',data.Clientes)}{select('Serviço','service',data.Serviços)}{select('Barbeiro','barber',data.Barbeiros)}{field('Data','date','date')}{field('Horário','time','time')}{select('Situação','status',['Confirmado','Concluído','Cancelado'].map(id => ({id,name:id})))}</> : <>{field('Nome','name')}{section === 'Clientes' && <>{field('Telefone','phone','tel')}{field('Observações','notes')}</>}{section === 'Serviços' && <>{field('Preço (R$)','price','number')}{field('Duração (minutos)','duration','number')}</>}{section === 'Barbeiros' && <>{field('Especialidades','specialty')}{field('Início do expediente','start','time')}{field('Fim do expediente','end','time')}{select('Situação','active',['Ativo','Inativo'].map(id => ({id,name:id})))}</>}</>}</div>{section === 'Agenda' && !data.Clientes.length && <p>Cadastre um cliente na aba Clientes antes de agendar.</p>}<div className="admin-actions"><button className="admin-primary" type="submit">Salvar alterações</button><button type="button" onClick={() => setDraft(null)}>Cancelar</button></div></form>}
